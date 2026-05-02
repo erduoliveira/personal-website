@@ -41,14 +41,16 @@ const experiences = [
       "Led development of microfrontend architecture and scalable backend services for one of Brazil's largest beauty groups.",
   },
   {
-    title: "Mid-Level Full Stack Developer & Tech Lead",
+    title: "Full Stack Developer → Tech Lead",
     company: "Axion Digital",
-    period: "Oct 2021 — Dec 2022",
+    period: "Sep 2020 — Dec 2022",
     tags: [
       "React",
       "React Native",
       "PWA",
       "Next.js",
+      "Web5",
+      "Node.js",
       "NestJS",
       "Parse Server",
       "MongoDB",
@@ -56,33 +58,14 @@ const experiences = [
       "AWS",
       "GCP",
       "Docker",
+      "CI/CD",
+      "Git",
+      "Postman",
+      "Strapi",
+      "Grafana",
     ],
     description:
-      "Served as Tech Lead, architecting and delivering full-stack solutions across web and mobile platforms.",
-  },
-  {
-    title: "Junior Full Stack Developer",
-    company: "Axion Digital",
-    period: "Apr 2021 — Sep 2021",
-    tags: [
-      "React",
-      "React Native",
-      "PWA",
-      "Node.js",
-      "Parse Server",
-      "MongoDB",
-      "Firebase",
-    ],
-    description:
-      "Built and maintained cross-platform applications using React and React Native alongside Node.js backends.",
-  },
-  {
-    title: "Full Stack Intern",
-    company: "Axion Digital",
-    period: "Sep 2020 — Mar 2021",
-    tags: ["React", "Node.js", "MongoDB"],
-    description:
-      "Contributed to web application development as part of the engineering team.",
+      "Joined as Full Stack Intern and quickly progressed to Tech Lead within two years. Architected and delivered full-stack web and mobile applications.",
   },
   {
     title: "QA Intern",
