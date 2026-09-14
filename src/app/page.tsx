@@ -20,7 +20,24 @@ const skills = [
   "Microfrontends",
 ];
 
-const experiences = [
+type Experience = {
+  title: string;
+  company: string;
+  period: string;
+  tags?: string[];
+  description: string;
+  link?: { href: string; label: string };
+};
+
+const experiences: Experience[] = [
+  {
+    title: "Career Break",
+    company: "Family & Personal Projects",
+    period: "Jul 2025 — Present",
+    description:
+      "Took time off to care for my daughter while continuing to build and ship personal projects.",
+    link: { href: "/projects", label: "See what I've been building" },
+  },
   {
     title: "Senior Full Stack Developer",
     company: "Grupo Boticário",
@@ -268,19 +285,30 @@ export default function HomePage() {
                         {exp.period}
                       </span>
                     </div>
-                    <p className="text-slate-400 text-sm mb-4 leading-relaxed">
+                    <p className="text-slate-400 text-sm leading-relaxed">
                       {exp.description}
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      {exp.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-0.5 bg-slate-700 text-slate-300 rounded text-xs"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                    {exp.tags && (
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        {exp.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2.5 py-0.5 bg-slate-700 text-slate-300 rounded text-xs"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {exp.link && (
+                      <Link
+                        href={exp.link.href}
+                        className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+                      >
+                        {exp.link.label}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               ))}

@@ -91,15 +91,41 @@ export default async function ProjectDetailPage({ params }: Props) {
           </a>
         )}
 
-        <div className="relative w-full aspect-video mb-10 rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl">
-          <Image
-            src={project.image}
-            alt={`${project.name} screenshot`}
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
+        {project.mobileImage ? (
+          <figure className="relative mb-20 sm:mb-24">
+            <div className="relative w-full aspect-[21/10] rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl">
+              <Image
+                src={project.image}
+                alt={`${project.name} web dashboard screenshot`}
+                fill
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="object-cover object-left-top"
+                priority
+              />
+            </div>
+            <div className="absolute -bottom-14 sm:-bottom-16 right-3 sm:right-8 w-24 sm:w-36 md:w-40 rounded-[1.25rem] sm:rounded-[1.75rem] bg-slate-950 p-1 sm:p-1.5 ring-1 ring-slate-600 shadow-2xl shadow-cyan-500/10">
+              <div className="relative aspect-[1080/2126] rounded-[1rem] sm:rounded-[1.4rem] overflow-hidden bg-white">
+                <Image
+                  src={project.mobileImage}
+                  alt={`${project.name} mobile app screenshot`}
+                  fill
+                  sizes="160px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </figure>
+        ) : (
+          <div className="relative w-full aspect-video mb-10 rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl">
+            <Image
+              src={project.image}
+              alt={`${project.name} screenshot`}
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
 
         <div className="prose prose-invert max-w-none space-y-6 mb-10">
           <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
@@ -110,6 +136,36 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.description}
             </p>
           </div>
+
+          {project.highlights && (
+            <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+              <h2 className="text-slate-50 font-semibold text-lg mb-4 flex items-center gap-2">
+                <span className="text-cyan-400">✨</span> Key Features
+              </h2>
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {project.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-3 text-slate-300 text-sm leading-relaxed"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="w-5 h-5 text-cyan-400 shrink-0"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
             <h2 className="text-slate-50 font-semibold text-lg mb-3 flex items-center gap-2">
