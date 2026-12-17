@@ -47,7 +47,7 @@ export default function ContactPage() {
           </a>
 
           <a
-            href="https://linkedin.com/in/eduardo-oliveira"
+            href="https://linkedin.com/in/eduardo-rd-oliveira"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-start gap-4 bg-slate-800 border border-slate-700 rounded-xl p-6 hover:border-cyan-500 transition-all hover:-translate-y-1"
@@ -67,7 +67,7 @@ export default function ContactPage() {
                 LinkedIn
               </h2>
               <p className="text-slate-400 text-sm">
-                linkedin.com/in/eduardo-oliveira
+                linkedin.com/in/eduardo-rd-oliveira
               </p>
               <p className="text-cyan-400 text-sm mt-2 group-hover:underline">
                 View profile →

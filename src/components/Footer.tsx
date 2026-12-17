@@ -19,7 +19,7 @@ export default function Footer() {
               Email
             </a>
             <a
-              href="https://linkedin.com/in/eduardo-oliveira"
+              href="https://linkedin.com/in/eduardo-rd-oliveira"
               target="_blank"
               rel="noopener noreferrer"
               className="text-slate-400 hover:text-cyan-400 transition-colors text-sm"
