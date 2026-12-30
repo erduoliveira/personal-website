@@ -1,39 +1,51 @@
 import type { Metadata } from "next";
+import EditorialShell from "@/components/EditorialShell";
+import ProfileRail from "@/components/ProfileRail";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Eduardo R. Oliveira",
-  description: "Terms of Service for Eduardo R. Oliveira's personal website.",
+  title: `Terms of Service — ${siteConfig.name}`,
+  description: `Terms of Service for ${siteConfig.name}'s personal website.`,
 };
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-slate-950">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <h1 className="text-4xl font-extrabold text-slate-50 mb-3">
-          Terms of <span className="text-cyan-400">Service</span>
-        </h1>
-        <div className="w-12 h-1 bg-cyan-500 mb-6 rounded-full" />
-        <p className="text-slate-500 text-sm mb-12">
-          Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-        </p>
+    <EditorialShell rail={<ProfileRail activeNav="none" />}>
+      <article className="flex flex-col gap-gutter-lg max-w-prose">
+        <header className="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+          <span className="font-mono text-label-sm text-on-surface-variant">
+            Legal · Terms
+          </span>
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Terms of Service
+          </h1>
+          <p className="font-mono text-label-sm text-on-surface-variant tabular-nums">
+            Last updated:{" "}
+            {new Date().toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
+        </header>
 
-        <div className="space-y-10 text-slate-300 leading-relaxed">
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              1. Acceptance of Terms
+        <div className="flex flex-col gap-gutter-lg font-body text-body-md text-on-surface-variant">
+          <section className="flex flex-col gap-gutter-sm">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              01 · Acceptance of Terms
             </h2>
-            <p>
+            <p className="text-pretty">
               By accessing and using this website (the &quot;Site&quot;), you
               accept and agree to be bound by these Terms of Service. If you do
               not agree to these terms, please do not use the Site.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              2. Use of the Site
+          <section className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              02 · Use of the Site
             </h2>
-            <p>
+            <p className="text-pretty">
               This Site is a personal portfolio website provided for
               informational purposes only. You may browse the content for
               personal, non-commercial use. You agree not to misuse the Site or
@@ -41,83 +53,83 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              3. Intellectual Property
+          <section className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              03 · Intellectual Property
             </h2>
-            <p>
+            <p className="text-pretty">
               All content on this Site, including text, graphics, code snippets,
-              and project descriptions, is the property of Eduardo R. Oliveira
+              and project descriptions, is the property of {siteConfig.name}{" "}
               unless otherwise noted. You may not reproduce or distribute any
               content without prior written permission.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              4. Disclaimer of Warranties
+          <section className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              04 · Disclaimer of Warranties
             </h2>
-            <p>
+            <p className="text-pretty">
               The Site is provided &quot;as is&quot; without any warranties,
-              express or implied. Eduardo R. Oliveira makes no representations or
-              warranties regarding the accuracy or completeness of the content on
-              this Site.
+              express or implied. {siteConfig.name} makes no representations or
+              warranties regarding the accuracy or completeness of the content
+              on this Site.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              5. Limitation of Liability
+          <section className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              05 · Limitation of Liability
             </h2>
-            <p>
-              To the fullest extent permitted by law, Eduardo R. Oliveira shall
+            <p className="text-pretty">
+              To the fullest extent permitted by law, {siteConfig.name} shall
               not be liable for any indirect, incidental, special, or
-              consequential damages arising out of or in connection with your use
-              of this Site.
+              consequential damages arising out of or in connection with your
+              use of this Site.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              6. External Links
+          <section className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              06 · External Links
             </h2>
-            <p>
+            <p className="text-pretty">
               This Site may contain links to third-party websites. These links
-              are provided for convenience only. Eduardo R. Oliveira has no
+              are provided for convenience only. {siteConfig.name} has no
               control over the content of those sites and accepts no
               responsibility for them.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              7. Changes to Terms
+          <section className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              07 · Changes to Terms
             </h2>
-            <p>
-              Eduardo R. Oliveira reserves the right to modify these terms at
-              any time. Continued use of the Site after any changes constitutes
-              your acceptance of the new terms.
+            <p className="text-pretty">
+              {siteConfig.name} reserves the right to modify these terms at any
+              time. Continued use of the Site after any changes constitutes your
+              acceptance of the new terms.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-slate-50 mb-3">
-              8. Contact
+          <section className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+            <h2 className="font-headline text-headline-md text-on-surface">
+              08 · Contact
             </h2>
-            <p>
+            <p className="text-pretty">
               If you have any questions about these Terms of Service, please
               contact{" "}
               <a
-                href="mailto:eduardo82926@gmail.com"
-                className="text-cyan-400 hover:text-cyan-300 underline"
+                href={`mailto:${siteConfig.email}`}
+                className="text-primary underline underline-offset-2 hover:text-primary-container"
               >
-                eduardo82926@gmail.com
+                {siteConfig.email}
               </a>
               .
             </p>
           </section>
         </div>
-      </div>
-    </div>
+      </article>
+    </EditorialShell>
   );
 }

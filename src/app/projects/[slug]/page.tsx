@@ -1,8 +1,20 @@
-import { notFound } from "next/navigation";
-import Link from "next/link";
-import Image from "next/image";
-import { getProjectBySlug, projects } from "@/data/projects";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import EditorialShell from "@/components/EditorialShell";
+import {
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  ArrowOutwardIcon,
+} from "@/components/Icons";
+import ThemeToggle from "@/components/ThemeToggle";
+import {
+  getAdjacentProjects,
+  getProjectBySlug,
+  projects,
+} from "@/data/projects";
+import { siteConfig } from "@/data/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -17,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.name} — Eduardo R. Oliveira`,
+    title: `${project.name} — Case Study · ${siteConfig.name}`,
     description: project.shortDescription,
   };
 }
@@ -30,155 +42,333 @@ export default async function ProjectDetailPage({ params }: Props) {
     notFound();
   }
 
-  return (
-    <div className="min-h-screen bg-slate-950">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+  const { previous, next } = getAdjacentProjects(project.slug);
+
+  const rail = (
+    <aside className="lg:sticky lg:top-gutter-xl flex flex-col gap-gutter-lg pb-gutter-lg lg:pb-0 border-b lg:border-b-0 border-outline-variant">
+      <div className="flex items-center justify-between gap-gutter-sm">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors text-sm mb-10"
+          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            className="w-4 h-4"
-          >
-            <path
-              fillRule="evenodd"
-              d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
-              clipRule="evenodd"
-            />
-          </svg>
-          Back to Projects
+          <ArrowBackIcon className="w-4 h-4 shrink-0" />
+          <span>Back to Projects</span>
         </Link>
+        <ThemeToggle compact />
+      </div>
 
-        <div className="flex justify-between" />
-        <div>
-          <h1 className="text-4xl font-extrabold text-slate-50 mb-3">
-            {project.name}
-          </h1>
-          <div className="w-12 h-1 bg-cyan-500 mb-8 rounded-full" />
+      <div className="flex flex-col gap-gutter-xs">
+        <span className="font-mono text-label-sm text-secondary tabular-nums">
+          Case Study · {project.badge} · {project.year}
+        </span>
+        <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+          {project.name}
+        </h1>
+        <p className="font-body text-body-md text-on-surface-variant">
+          By {siteConfig.name}
+        </p>
+      </div>
+
+      {/* Project Quick Specs */}
+      <dl className="border-t border-b border-outline-variant py-gutter-md flex flex-col gap-gutter-sm">
+        <div className="flex items-baseline justify-between gap-gutter-sm">
+          <dt className="font-mono text-label-sm text-on-surface-variant">
+            Platform
+          </dt>
+          <dd className="font-body text-body-md text-on-surface text-right">
+            {project.platform}
+          </dd>
         </div>
+        <div className="flex items-baseline justify-between gap-gutter-sm">
+          <dt className="font-mono text-label-sm text-on-surface-variant">
+            Role
+          </dt>
+          <dd className="font-body text-body-md text-on-surface text-right">
+            {project.role}
+          </dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-gutter-sm">
+          <dt className="font-mono text-label-sm text-on-surface-variant">
+            Status
+          </dt>
+          <dd className="font-body text-body-md text-on-surface text-right">
+            {project.status}
+          </dd>
+        </div>
+      </dl>
 
-        <div className="flex flex-wrap gap-2 mb-8">
+      {/* Section Outline */}
+      <nav
+        aria-label="Case study sections"
+        className="flex flex-col gap-gutter-xs"
+      >
+        <a
+          href="#motivation"
+          className="py-gutter-xs font-label text-label-lg text-primary border-l-2 border-primary pl-gutter-sm"
+        >
+          01 · Motivation
+        </a>
+        <a
+          href="#architecture"
+          className="py-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface pl-gutter-sm transition-colors duration-state-change ease-out"
+        >
+          02 · Technical Architecture
+        </a>
+        <a
+          href="#decisions"
+          className="py-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface pl-gutter-sm transition-colors duration-state-change ease-out"
+        >
+          03 · Key Trade-offs
+        </a>
+      </nav>
+
+      {/* Primary Actions */}
+      <div className="flex flex-wrap items-center gap-gutter-sm">
+        {project.link && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ease-out hover:bg-primary-container hover:text-on-primary-container"
+          >
+            <span>Open {project.linkLabel ?? "Live App"}</span>
+            <ArrowOutwardIcon className="w-4 h-4 shrink-0" />
+          </a>
+        )}
+
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={
+              project.link
+                ? "inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ease-out hover:bg-surface-container-low hover:border-primary"
+                : "inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ease-out hover:bg-primary-container hover:text-on-primary-container"
+            }
+          >
+            <span>Source Code</span>
+            <ArrowOutwardIcon className="w-4 h-4 shrink-0" />
+          </a>
+        )}
+      </div>
+    </aside>
+  );
+
+  return (
+    <EditorialShell rail={rail}>
+      {/* Hero Preview */}
+      {project.image && project.mobileImage ? (
+        <figure className="grid grid-cols-1 sm:grid-cols-[1fr_190px] gap-gutter-md items-stretch">
+          <div className="relative aspect-[16/10] border border-outline-variant rounded-sm overflow-hidden bg-surface-container-low">
+            <Image
+              src={project.image}
+              alt={`${project.name} web dashboard preview`}
+              fill
+              sizes="(min-width: 1024px) 620px, 100vw"
+              className={
+                project.imagePosition === "center"
+                  ? "object-cover object-center"
+                  : "object-cover object-left-top"
+              }
+              priority
+            />
+          </div>
+          <div className="relative aspect-[9/16] sm:aspect-auto min-h-[260px] border border-outline-variant rounded-sm overflow-hidden bg-surface-container-low">
+            <Image
+              src={project.mobileImage}
+              alt={`${project.name} mobile companion preview`}
+              fill
+              sizes="(min-width: 640px) 190px, 100vw"
+              className="object-cover object-top"
+              priority
+            />
+          </div>
+        </figure>
+      ) : project.image ? (
+        <div className="relative w-full aspect-[16/10] border border-outline-variant rounded-sm overflow-hidden bg-surface-container-low">
+          <Image
+            src={project.image}
+            alt={`${project.name} application preview`}
+            fill
+            sizes="(min-width: 1024px) 840px, 100vw"
+            className="object-cover object-left-top"
+            priority
+          />
+        </div>
+      ) : (
+        <div className="border border-outline-variant rounded-sm bg-surface-container-low p-gutter-xl flex flex-col gap-gutter-md">
+          <div className="flex items-center justify-between font-mono text-label-sm text-on-surface-variant">
+            <span>{project.platform}</span>
+            <span className="text-primary">{project.status}</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+            {project.architecturePillars.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="bg-surface border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs"
+              >
+                <span className="font-mono text-label-sm text-primary">
+                  {pillar.label}
+                </span>
+                <span className="font-title text-title-md text-on-surface">
+                  {pillar.title}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 1. Motivation */}
+      <section
+        id="motivation"
+        aria-labelledby="motivation-heading"
+        className="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg"
+      >
+        <h2
+          id="motivation-heading"
+          className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+        >
+          Why I Built {project.name}
+        </h2>
+        {project.motivation.map((paragraph, index) => (
+          <p
+            key={index}
+            className={
+              index === 0
+                ? "font-body text-body-lg text-on-surface-variant max-w-prose text-pretty"
+                : "font-body text-body-md text-on-surface-variant max-w-prose text-pretty"
+            }
+          >
+            {paragraph}
+          </p>
+        ))}
+
+        {project.highlights && project.highlights.length > 0 && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-sm">
+            {project.highlights.map((highlight) => (
+              <li
+                key={highlight}
+                className="flex items-start gap-gutter-sm font-body text-body-md text-on-surface-variant"
+              >
+                <span
+                  className="font-mono text-label-sm text-primary pt-0.5 shrink-0"
+                  aria-hidden="true"
+                >
+                  —
+                </span>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* 2. Technical Architecture */}
+      <section
+        id="architecture"
+        aria-labelledby="architecture-heading"
+        className="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg"
+      >
+        <h2
+          id="architecture-heading"
+          className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+        >
+          Technical Architecture
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-gutter-sm">
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-200 rounded-lg text-sm"
+              className="inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded-sm font-mono text-label-sm text-on-surface-variant"
             >
               {tech}
             </span>
           ))}
         </div>
 
-        {project.link && (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded-lg transition-colors mb-8"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              className="w-5 h-5"
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-xs">
+          {project.architecturePillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs"
             >
-              <path d="M12.232 4.232a2.5 2.5 0 0 1 3.536 3.536l-1.225 1.224a.75.75 0 0 0 1.061 1.06l1.224-1.224a4 4 0 0 0-5.656-5.656l-3 3a4 4 0 0 0 .225 5.865.75.75 0 0 0 .977-1.138 2.5 2.5 0 0 1-.142-3.667l3-3Z" />
-              <path d="M11.603 7.963a.75.75 0 0 0-.977 1.138 2.5 2.5 0 0 1 .142 3.667l-3 3a2.5 2.5 0 0 1-3.536-3.536l1.225-1.224a.75.75 0 0 0-1.061-1.06l-1.224 1.224a4 4 0 1 0 5.656 5.656l3-3a4 4 0 0 0-.225-5.865Z" />
-            </svg>
-            Check it out
-          </a>
-        )}
-
-        {project.mobileImage ? (
-          <figure className="relative mb-20 sm:mb-24">
-            <div className="relative w-full aspect-[21/10] rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl">
-              <Image
-                src={project.image}
-                alt={`${project.name} web dashboard screenshot`}
-                fill
-                sizes="(min-width: 768px) 768px, 100vw"
-                className="object-cover object-left-top"
-                priority
-              />
+              <span className="font-mono text-label-sm text-primary">
+                {pillar.label}
+              </span>
+              <h3 className="font-title text-title-md text-on-surface">
+                {pillar.title}
+              </h3>
+              <p className="font-body text-body-md text-on-surface-variant">
+                {pillar.description}
+              </p>
             </div>
-            <div className="absolute -bottom-14 sm:-bottom-16 right-3 sm:right-8 w-24 sm:w-36 md:w-40 rounded-[1.25rem] sm:rounded-[1.75rem] bg-slate-950 p-1 sm:p-1.5 ring-1 ring-slate-600 shadow-2xl shadow-cyan-500/10">
-              <div className="relative aspect-[1080/2126] rounded-[1rem] sm:rounded-[1.4rem] overflow-hidden bg-white">
-                <Image
-                  src={project.mobileImage}
-                  alt={`${project.name} mobile app screenshot`}
-                  fill
-                  sizes="160px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </figure>
-        ) : (
-          <div className="relative w-full aspect-video mb-10 rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl">
-            <Image
-              src={project.image}
-              alt={`${project.name} screenshot`}
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-        )}
-
-        <div className="prose prose-invert max-w-none space-y-6 mb-10">
-          <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
-            <h2 className="text-slate-50 font-semibold text-lg mb-3 flex items-center gap-2">
-              <span className="text-cyan-400">📋</span> Overview
-            </h2>
-            <p className="text-slate-300 leading-relaxed">
-              {project.description}
-            </p>
-          </div>
-
-          {project.highlights && (
-            <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
-              <h2 className="text-slate-50 font-semibold text-lg mb-4 flex items-center gap-2">
-                <span className="text-cyan-400">✨</span> Key Features
-              </h2>
-              <ul className="grid sm:grid-cols-2 gap-3">
-                {project.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="flex items-start gap-3 text-slate-300 text-sm leading-relaxed"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      className="w-5 h-5 text-cyan-400 shrink-0"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
-            <h2 className="text-slate-50 font-semibold text-lg mb-3 flex items-center gap-2">
-              <span className="text-cyan-400">🏗️</span> Architecture
-            </h2>
-            <div className="text-slate-300 leading-relaxed space-y-4">
-              {project.architecture.split("\n\n").map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
-    </div>
+
+        <div className="flex flex-col gap-gutter-sm pt-gutter-xs">
+          {project.architecture.split("\n\n").map((paragraph, index) => (
+            <p
+              key={index}
+              className="font-body text-body-md text-on-surface-variant max-w-prose text-pretty"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Key Trade-offs */}
+      <section
+        id="decisions"
+        aria-labelledby="decisions-heading"
+        className="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg"
+      >
+        <h2
+          id="decisions-heading"
+          className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+        >
+          Key Engineering Trade-offs
+        </h2>
+
+        <div className="flex flex-col border-b border-outline-variant">
+          {project.tradeOffs.map((item) => (
+            <div
+              key={item.title}
+              className="border-t border-outline-variant py-gutter-md flex flex-col gap-gutter-xs"
+            >
+              <h3 className="font-title text-title-md text-on-surface">
+                {item.title}
+              </h3>
+              <p className="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Previous / Next Project Navigation */}
+      <nav
+        aria-label="Project navigation"
+        className="flex flex-wrap items-center justify-between gap-gutter-md border-t border-outline-variant pt-gutter-lg"
+      >
+        <Link
+          href={`/projects/${previous.slug}`}
+          className="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-out"
+        >
+          Previous: {previous.name}
+        </Link>
+        <Link
+          href={`/projects/${next.slug}`}
+          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline"
+        >
+          <span>Next: {next.name}</span>
+          <ArrowForwardIcon className="w-4 h-4 shrink-0" />
+        </Link>
+      </nav>
+    </EditorialShell>
   );
 }

@@ -1,22 +1,193 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617;
-  --foreground: #f1f5f9;
+  --ds-primary: #0037b0;
+  --ds-on-primary: #ffffff;
+  --ds-primary-container: #1d4ed8;
+  --ds-on-primary-container: #ffffff;
+  --ds-secondary: #ba0035;
+  --ds-on-secondary: #ffffff;
+  --ds-secondary-container: #e21e49;
+  --ds-on-secondary-container: #ffffff;
+  --ds-tertiary: #7f2500;
+  --ds-on-tertiary: #ffffff;
+  --ds-error: #ba1a1a;
+  --ds-on-error: #ffffff;
+  --ds-background: #ffffff;
+  --ds-on-background: #1a1b23;
+  --ds-surface: #ffffff;
+  --ds-surface-dim: #d9d9e5;
+  --ds-surface-bright: #ffffff;
+  --ds-surface-container-lowest: #ffffff;
+  --ds-surface-container-low: #f3f2fe;
+  --ds-surface-container: #ededf9;
+  --ds-surface-container-high: #e8e7f3;
+  --ds-surface-container-highest: #e2e1ed;
+  --ds-on-surface: #1a1b23;
+  --ds-surface-variant: #e0e1f4;
+  --ds-on-surface-variant: #434655;
+  --ds-outline: #747686;
+  --ds-outline-variant: #c4c5d7;
+}
+
+html.dark {
+  --ds-primary: #b7c4ff;
+  --ds-on-primary: #002682;
+  --ds-primary-container: #1d4ed8;
+  --ds-on-primary-container: #cad3ff;
+  --ds-secondary: #ffb3b6;
+  --ds-on-secondary: #68001a;
+  --ds-secondary-container: #cc003c;
+  --ds-on-secondary-container: #ffdcdc;
+  --ds-tertiary: #ffb59c;
+  --ds-on-tertiary: #5c1900;
+  --ds-error: #ffb4ab;
+  --ds-on-error: #690005;
+  --ds-background: #11131b;
+  --ds-on-background: #e2e1ed;
+  --ds-surface: #11131b;
+  --ds-surface-dim: #11131b;
+  --ds-surface-bright: #373942;
+  --ds-surface-container-lowest: #0c0e16;
+  --ds-surface-container-low: #1a1b23;
+  --ds-surface-container: #1e1f27;
+  --ds-surface-container-high: #282932;
+  --ds-surface-container-highest: #33343d;
+  --ds-on-surface: #e2e1ed;
+  --ds-surface-variant: #434655;
+  --ds-on-surface-variant: #c4c5d7;
+  --ds-outline: #8e90a0;
+  --ds-outline-variant: #434655;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-primary: var(--ds-primary);
+  --color-on-primary: var(--ds-on-primary);
+  --color-primary-container: var(--ds-primary-container);
+  --color-on-primary-container: var(--ds-on-primary-container);
+  --color-secondary: var(--ds-secondary);
+  --color-on-secondary: var(--ds-on-secondary);
+  --color-secondary-container: var(--ds-secondary-container);
+  --color-on-secondary-container: var(--ds-on-secondary-container);
+  --color-tertiary: var(--ds-tertiary);
+  --color-on-tertiary: var(--ds-on-tertiary);
+  --color-error: var(--ds-error);
+  --color-on-error: var(--ds-on-error);
+  --color-background: var(--ds-background);
+  --color-on-background: var(--ds-on-background);
+  --color-surface: var(--ds-surface);
+  --color-surface-dim: var(--ds-surface-dim);
+  --color-surface-bright: var(--ds-surface-bright);
+  --color-surface-container-lowest: var(--ds-surface-container-lowest);
+  --color-surface-container-low: var(--ds-surface-container-low);
+  --color-surface-container: var(--ds-surface-container);
+  --color-surface-container-high: var(--ds-surface-container-high);
+  --color-surface-container-highest: var(--ds-surface-container-highest);
+  --color-on-surface: var(--ds-on-surface);
+  --color-surface-variant: var(--ds-surface-variant);
+  --color-on-surface-variant: var(--ds-on-surface-variant);
+  --color-outline: var(--ds-outline);
+  --color-outline-variant: var(--ds-outline-variant);
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 32px;
+
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-headline: var(--font-instrument-serif), Georgia, serif;
+  --font-title: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, SFMono-Regular, monospace;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--font-weight: 400;
+
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 400;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 400;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+@utility duration-state-change {
+  transition-duration: 120ms;
+}
+
+@utility duration-surface-enter {
+  transition-duration: 200ms;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--ds-surface);
+  color: var(--ds-on-surface);
 }
